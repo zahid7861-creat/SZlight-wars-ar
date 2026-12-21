@@ -375,6 +375,21 @@
     body:not(.rotated) .menu-panel .big-btn small{font-size:12px;line-height:1.25}
     body:not(.rotated) .menu-panel .menu-btns{gap:7px;margin-top:9px}
     body:not(.rotated) .menu-panel .card h3{margin-bottom:6px}
+    /* compact portrait menu: mode toggle added a row, keep every button
+       above the app tab bar */
+    body:not(.rotated) .menu-panel .tagline{display:none}
+    body:not(.rotated) .menu-panel .kicker{font-size:10px;letter-spacing:.3em}
+    body:not(.rotated) .menu-panel h1.title{font-size:30px}
+    body:not(.rotated) .menu-panel .card{padding:9px 12px 10px;margin-top:8px}
+    body:not(.rotated) .menu-panel .card h3{font-size:12px}
+    body:not(.rotated) .menu-panel .field-label{margin:6px 0 3px;font-size:10px}
+    body:not(.rotated) .menu-panel #callsign{padding:6px 10px;font-size:15px}
+    body:not(.rotated) .menu-panel .seg button{padding:7px 2px;font-size:12.5px}
+    body:not(.rotated) .menu-panel .menu-btns{gap:6px;margin-top:8px}
+    body:not(.rotated) .menu-panel .big-btn{padding:7px 10px;font-size:13.5px}
+    body:not(.rotated) .menu-panel .big-btn small{font-size:11.5px}
+    body:not(.rotated) .menu-panel .btn-row{margin-top:6px}
+    body:not(.rotated) .overlay{padding-top:42px}
   }
 </style>
 </head>
@@ -431,9 +446,14 @@
       <input id="callsign" maxlength="12" value="PILOT" autocomplete="off" aria-label="Your callsign" />
       <div class="field-label">Difficulty</div>
       <div class="seg" id="diffSeg">
-        <button data-diff="rookie">ROOKIE</button>
-        <button data-diff="veteran" class="sel">VETERAN</button>
+        <button data-diff="rookie" class="sel">ROOKIE · EASY</button>
+        <button data-diff="veteran">VETERAN</button>
         <button data-diff="nightmare">NIGHTMARE</button>
+      </div>
+      <div class="field-label">Friends mode</div>
+      <div class="seg" id="modeSeg">
+        <button data-mode="versus" class="sel pink">⚔ VERSUS · FIGHT FRIENDS</button>
+        <button data-mode="coop">🤝 CO-OP DRONES</button>
       </div>
       <div class="field-label">Arena</div>
       <div class="seg" id="arenaSeg">
@@ -441,14 +461,14 @@
         <button data-arena="void">🌌 VOID · NO CAMERA</button>
       </div>
       <div class="menu-btns" style="max-width:none">
-        <button class="big-btn pink" id="createBtn">👥 CREATE ROOM →<small>Get a short room code like LW-4821 — friends join with it, then battle starts together</small></button>
+        <button class="big-btn pink" id="createBtn">👥 CREATE ROOM →<small>Versus: you fight AGAINST your friends — no drones. Short room code like LW-4821</small></button>
         <button class="big-btn solid" id="joinBtn">🔑 JOIN ROOM<small>Friend gave you a room code? Type it and enter their lobby</small></button>
       </div>
       <div class="btn-row" style="max-width:none">
         <button class="big-btn" id="soloBtn">⚔ SOLO PLAY</button>
         <button class="big-btn" id="landscapeBtn">⟳ LANDSCAPE</button>
       </div>
-      <p class="mp-note"><b>No hotspot needed.</b> Friends open this same game link on their own internet, tap <b>JOIN ROOM</b> and type your short room code. Everyone waits in the lobby together — battle only starts when you press START, for all of you at the same time.</p>
+      <p class="mp-note"><b>No hotspot needed.</b> Friends open this same game link, tap <b>JOIN ROOM</b> and type your short room code. <b>Versus is the default:</b> no drones — your friends appear in front of you with name + HP, shoot them, first to 5 kills wins. Co-op drones is in the lobby toggle if you want it.</p>
     </div>
     <div class="btn-row">
       <button class="big-btn" id="quickVoidBtn">⚡ QUICK VOID</button>
@@ -456,11 +476,11 @@
     </div>
     <div id="howto" hidden><ul>
       <li><b>Turn your phone</b> to look around your room. <b>Red ▼ markers</b> show drones in front of you; if you turn away, drones circle back in front — they never just vanish. Drag also looks.</li>
-      <li>Hold <b>AIM</b> (left circle) to raise the rifle and zoom. Hold <b>FIRE</b> (right circle) to shoot. <b>Aim assist:</b> when the crosshair turns <b>red</b> with brackets on a drone, your shots snap to that drone — you don't need a perfect centre hit.</li>
-      <li><b>6 guns</b> on the bottom bar (keys 1–6) — the rifle in your hands changes with each. Watch <b>ammo top-right</b> (30/90); it auto-reloads, tap ammo or press R.</li>
+      <li>Hold <b>AIM</b> (left circle) to raise the rifle and zoom. Hold <b>FIRE</b> (right circle) to shoot. <b>The gun itself points at your target:</b> when the crosshair turns <b>red</b> with lock brackets on a drone or friend, the rifle visibly swings so its sight line and tracers go straight to them — just keep them roughly in front of you and hold FIRE.</li>
+      <li><b>6 guns</b> on the bottom bar (keys 1–6) — the rifle in your hands changes with each. Watch <b>ammo top-right</b> (40/240); it auto-reloads, tap ammo or press R.</li>
       <li><b>🔦 flashlight</b> top-right for dark rooms. Hold <b>Shield</b> against glowing orbs, <b>Nova ✦</b> clears the room.</li>
       <li><b>Gun alignment:</b> the red-dot sight line points exactly through the centre crosshair. If it still looks off on your phone, pause (❚❚) and fine-tune <b>Gun X / Y / Angle</b> sliders — they save on this phone.</li>
-      <li><b>Friends co-op (room code, no hotspot):</b> CREATE ROOM → you get a short code like <b>LW-4821</b> → friend opens this game link, taps <b>JOIN ROOM</b>, types the code → they appear in your lobby → you press <b>START BATTLE</b> and a 3-2-1 countdown starts the battle for everyone together. Late joiners spectate and enter next wave.</li>
+      <li><b>Friends VERSUS (default, room code, no hotspot):</b> CREATE ROOM → short code like <b>LW-4821</b> → friend taps <b>JOIN ROOM</b>, types the code → you press <b>START</b>, 3-2-1 countdown, and you fight <b>against each other</b> — no drones. Your friend appears in front of you with their name and HP bar; shoot them down for a point, they respawn in 3 seconds, <b>first to 5 kills wins</b> (3-minute match). Turning your phone strafes your avatar, so keep moving! Want drones together instead? Switch the lobby toggle to <b>CO-OP DRONES</b>.</li>
       <li>Shoot <b>ammo / repair crates</b> drones drop. <b>Dreadnought boss</b> every 5th wave. The game <b>turns landscape by itself</b> when you create a room — hold the phone sideways, ⟳ FLIP (top) swaps the direction if needed, and if your <b>room looks sideways</b> tap <b>📷 ANGLE</b> (top) until the room is upright like the HUD.</li>
     </ul></div>
     <p class="best-line" id="bestLine" hidden>Session best &nbsp;<b id="bestScore">0</b></p>
@@ -481,7 +501,12 @@
       <div class="lobby-row extra-row"><span class="k">Arena</span><span class="v" id="lobArena">MY ROOM · AR</span></div>
       <div id="camStatus">Preparing…</div>
       <div id="mpPanel" hidden>
-        <div class="field-label" style="margin-top:14px">👥 Friends join with the room code above</div>
+        <div class="field-label" style="margin-top:14px">Friends mode</div>
+        <div class="seg" id="lobbyModeSeg">
+          <button data-mode="versus" class="sel pink">⚔ VERSUS</button>
+          <button data-mode="coop">🤝 CO-OP DRONES</button>
+        </div>
+        <div class="field-label" style="margin-top:10px">👥 Friends join with the room code above</div>
         <div class="mp-status wait" id="mpStatus">Opening your room…</div>
         <ol class="steps" id="mpSteps">
           <li>Send the <b>room code</b> to your friends (WhatsApp etc.) — no hotspot needed</li>
@@ -582,12 +607,12 @@
 
 <section class="overlay" id="overMenu" hidden>
   <div class="panel">
-    <p class="kicker">Hull breached</p>
-    <h2 class="screen-title">GAME OVER</h2>
+    <p class="kicker" id="overKicker">Hull breached</p>
+    <h2 class="screen-title" id="overTitle">GAME OVER</h2>
     <div class="stats">
       <div class="stat"><div class="v" id="stScore">0</div><div class="k">Score</div></div>
-      <div class="stat"><div class="v" id="stWave">1</div><div class="k">Wave reached</div></div>
-      <div class="stat"><div class="v" id="stKills">0</div><div class="k">Drones down</div></div>
+      <div class="stat"><div class="v" id="stWave">1</div><div class="k" id="stWaveK">Wave reached</div></div>
+      <div class="stat"><div class="v" id="stKills">0</div><div class="k" id="stKillsK">Drones down</div></div>
       <div class="stat"><div class="v" id="stAcc">0%</div><div class="k">Accuracy</div></div>
     </div>
     <p class="best-line" id="newBest" hidden>★ New session best ★</p>
@@ -697,27 +722,33 @@ var sfx={
 
 /* ---------- arsenal: mag / reserve like 30/90 ---------- */
 var WEAPONS=[
- {id:"rifle",   name:"ASSAULT RIFLE",  short:"RIFLE",  icon:"⌐",color:"#9fd8ff",dmg:1,rate:.13,mag:30,reserve:90, refill:90, kind:"single",auto:true},
- {id:"repeater",name:"PLASMA REPEATER",short:"REPEAT", icon:"»",color:"#2dff9d",dmg:1,rate:.065,mag:40,reserve:160,refill:120,kind:"single",auto:true},
- {id:"scatter", name:"SCATTER CANNON", short:"SCATTER",icon:"✳",color:"#ff9a3d",dmg:1,rate:.75,mag:8, reserve:32, refill:24, kind:"scatter",auto:false},
- {id:"rail",    name:"RAILGUN",        short:"RAIL",   icon:"◎",color:"#b18cff",dmg:7,rate:1.05,mag:6, reserve:18, refill:12, kind:"rail",auto:false},
- {id:"arc",     name:"ARC TESLA",      short:"ARC",    icon:"⚡",color:"#ffe95a",dmg:2,rate:.46,mag:20,reserve:60, refill:40, kind:"arc",auto:true},
- {id:"rocket",  name:"ROCKET LAUNCHER",short:"ROCKET", icon:"✦",color:"#ff5566",dmg:5,rate:.92,mag:4, reserve:12, refill:8,  kind:"rocket",auto:false}
+ {id:"rifle",   name:"ASSAULT RIFLE",  short:"RIFLE",  icon:"⌐",color:"#9fd8ff",dmg:1,rate:.11,mag:40,reserve:240,refill:160,kind:"single",auto:true,vdmg:13},
+ {id:"repeater",name:"PLASMA REPEATER",short:"REPEAT", icon:"»",color:"#2dff9d",dmg:1,rate:.06,mag:50,reserve:320,refill:200,kind:"single",auto:true,vdmg:9},
+ {id:"scatter", name:"SCATTER CANNON", short:"SCATTER",icon:"✳",color:"#ff9a3d",dmg:1,rate:.65,mag:10,reserve:64, refill:40, kind:"scatter",auto:false,vdmg:28},
+ {id:"rail",    name:"RAILGUN",        short:"RAIL",   icon:"◎",color:"#b18cff",dmg:7,rate:.9, mag:8, reserve:36, refill:24, kind:"rail",auto:false,vdmg:65},
+ {id:"arc",     name:"ARC TESLA",      short:"ARC",    icon:"⚡",color:"#ffe95a",dmg:2,rate:.4, mag:24,reserve:120,refill:80, kind:"arc",auto:true,vdmg:20},
+ {id:"rocket",  name:"ROCKET LAUNCHER",short:"ROCKET", icon:"✦",color:"#ff5566",dmg:5,rate:.85,mag:6, reserve:24, refill:16, kind:"rocket",auto:false,vdmg:48}
 ];
-var DIFFS={rookie:{label:"ROOKIE",hp:.75,dmg:.65,speed:.85,score:1},
-  veteran:{label:"VETERAN",hp:1,dmg:1,speed:1,score:1.5},
-  nightmare:{label:"NIGHTMARE",hp:1.45,dmg:1.45,speed:1.18,score:2.5}};
+var DIFFS={rookie:{label:"ROOKIE · EASY",hp:.55,dmg:.4,speed:.62,score:1},
+  veteran:{label:"VETERAN",hp:.85,dmg:.75,speed:.85,score:1.5},
+  nightmare:{label:"NIGHTMARE",hp:1.25,dmg:1.2,speed:1.05,score:2.5}};
 var TYPES={
- drone:{hp:3,size:.95,speed:2.7,score:100,color:"#38c8ff",core:"#ff2e4d",dmg:10,shoot:.55,hover:7.2},
- weaver:{hp:4,size:.98,speed:2.6,score:180,color:"#b18cff",core:"#ff2e4d",dmg:12,shoot:.7,hover:8},
- stinger:{hp:2,size:.74,speed:5.2,score:150,color:"#ff9a3d",core:"#ffe95a",dmg:14,shoot:0,hover:0},
- tank:{hp:16,size:1.4,speed:1.6,score:400,color:"#ff5566",core:"#ff2e4d",dmg:20,shoot:.95,hover:9.5},
- boss:{hp:95,size:3.1,speed:1,score:5000,color:"#ff3355",core:"#ff2e4d",dmg:26,shoot:1,hover:13}};
+ drone:{hp:2,size:1.4,speed:1.55,score:100,color:"#38c8ff",core:"#ff2e4d",dmg:5,shoot:.32,hover:8.5},
+ weaver:{hp:3,size:1.4,speed:1.5,score:180,color:"#b18cff",core:"#ff2e4d",dmg:6,shoot:.4,hover:9},
+ stinger:{hp:1,size:1.05,speed:3.1,score:150,color:"#ff9a3d",core:"#ffe95a",dmg:7,shoot:0,hover:0},
+ tank:{hp:10,size:1.85,speed:.95,score:400,color:"#ff5566",core:"#ff2e4d",dmg:10,shoot:.55,hover:10.5},
+ boss:{hp:60,size:3.6,speed:.65,score:5000,color:"#ff3355",core:"#ff2e4d",dmg:14,shoot:.6,hover:14}};
 
 /* ---------- state ---------- */
 var state="menu",mode="void";
 var room={code:"",callsign:"PILOT",diff:"veteran",arena:"ar"};
-var selDiff="veteran",selArena="ar",best=0,curWpn=0;
+var selDiff="rookie",selArena="ar",best=0,curWpn=0;
+/* friends mode: VERSUS (fight each other, no drones) is the default */
+var mpMode="versus",VERSUS_WIN_KILLS=5,VERSUS_TIME=180;
+function isVersus(){return mpActive()&&mpMode==="versus"}
+var versus={timeLeft:VERSUS_TIME,players:{},over:false};
+var mpVersusPlayers=[],mpPlayerOrder=[],vposT=0,hudT=0,mpVersusTimeLeft=VERSUS_TIME;
+var PLAYER_COLORS=["#38c8ff","#ff5566","#2dff9d","#ffe95a","#b18cff","#ff9a3d"];
 var player,enemies=[],orbs=[],particles=[],bolts=[],texts=[],pickups=[],shells=[];
 var shake=0,time=0,lastTs=0,firing=false,shielding=false,aiming=false,aimAmt=0;
 var spawnTimer=0,waveState="fight",waveClearT=0,novaRing=null,muzzleT=0,recoil=0,wingmanT=3,reloadT=0,gunBob=0;
@@ -740,6 +771,14 @@ function pickTargetPid(){
   if(!alive.length)return mp.myId;
   return alive[Math.floor(rand(0,alive.length))]}
 var lockTarget=null,hitmarkT=0,hitmarkKill=false;
+/* smoothed point the gun viewmodel visibly points at: the locked target
+   when there is one, the centre crosshair otherwise */
+var gunAim={x:0,y:0,init:false};
+function snapGunAim(target){
+  if(target&&target.obj){project(target.obj);
+    gunAim.x=clamp(target.obj.sx,40,W-40);gunAim.y=clamp(target.obj.sy,40,H-60)}
+  else{gunAim.x=W/2;gunAim.y=H/2}
+  gunAim.init=true}
 /* user gun fine-tune (pause sliders), saved on this phone */
 var gunAdj={x:0,y:0,a:0};
 try{var _ga=JSON.parse(localStorage.getItem("lw-gun-adj")||"null");
@@ -753,7 +792,7 @@ for(var ai=0;ai<5;ai++)ambient.push({yaw:rand(-.9,.9),pitch:rand(-.15,.4),dist:r
   color:TYPES[["drone","weaver","stinger"][ai%3]].color,core:"#ff2e4d",rot:0,flash:0});
 
 function resetRun(){
-  player={hp:100,maxHp:100,energy:100,nova:0,score:0,wave:0,kills:0,shots:0,hits:0,
+  player={hp:150,maxHp:150,energy:100,nova:0,score:0,wave:0,kills:0,shots:0,hits:0,deaths:0,
     combo:0,comboT:0,cool:0,quota:0,spawned:0,mag:{},reserve:{},down:false};
   WEAPONS.forEach(function(w){player.mag[w.id]=w.mag;player.reserve[w.id]=w.reserve});
   curWpn=0;enemies=[];orbs=[];particles=[];bolts=[];texts=[];pickups=[];shells=[];
@@ -791,7 +830,7 @@ function centreDist(o){return Math.hypot(o.sx-W/2,o.sy-H/2)}
 
 /* ---------- waves ---------- */
 function startWave(n){player.wave=n;player.spawned=0;waveState="fight";spawnTimer=.8;
-  var bossWave=n%5===0;player.quota=bossWave?5+n:5+n*2;
+  var bossWave=n%5===0;player.quota=bossWave?4+Math.ceil(n/2):3+n;
   if(bossWave)spawnEnemy("boss",true);
   showBanner(bossWave?"⚠ DREADNOUGHT ⚠":"WAVE "+n,
     bossWave?"It's in your room — take it down":n===1?(mode==="ar"?"Drones entering your room!":"Hostiles inbound"):"Drones coming in front of you — red ▼ markers");
@@ -802,15 +841,15 @@ function pickType(){var n=player.wave,r=Math.random();
 function spawnEnemy(type,isBoss){var t=TYPES[type],diff=DIFFS[room.diff];
   /* spawn ONLY in the front hemisphere of where the player is looking,
      so every drone is findable on screen — never behind, never lost */
-  var spread=player.wave<=1?.5:player.wave===2?.85:1.15;
+  var spread=player.wave<=1?.38:player.wave===2?.6:player.wave===3?.85:1.05;
   var yaw=isBoss?viewYaw+rand(-.3,.3):viewYaw+rand(-spread,spread);
   var hp=Math.round((type==="boss"?t.hp+player.wave*12:t.hp+Math.floor(player.wave/3))*diff.hp);
-  var early=player.wave<=1?.62:player.wave===2?.76:player.wave===3?.88:1;
-  var e={id:++eidSeq,type:type,yaw:wrapAngle(yaw),pitch:rand(-.2,.36),dist:isBoss?28:rand(17,23),size:t.size,
+  var early=player.wave<=1?.55:player.wave===2?.68:player.wave===3?.8:1;
+  var e={id:++eidSeq,type:type,yaw:wrapAngle(yaw),pitch:rand(-.12,.3),dist:isBoss?26:rand(12.5,16.5),size:t.size,
     hp:hp,maxHp:hp,color:t.color,core:t.core,score:t.score,dmg:Math.round(t.dmg*diff.dmg),
     speed:t.speed*early*rand(.85,1.1)*(1+player.wave*.03)*diff.speed,hover:t.hover,
-    ph:rand(0,6.28),rot:rand(0,6.28),shootT:rand(2.6,4.4),flash:0,hitPop:0,dead:false,minionT:4.5,
-    state:"approach",hoverT:rand(4,8),anchorYaw:0,anchorPitch:0,warned:false,returning:false};
+    ph:rand(0,6.28),rot:rand(0,6.28),shootT:rand(3.5,6),flash:0,hitPop:0,dead:false,minionT:7,
+    state:"approach",hoverT:rand(7,12),anchorYaw:0,anchorPitch:0,warned:false,returning:false};
   e.anchorYaw=e.yaw;e.anchorPitch=e.pitch;project(e);enemies.push(e);
   if(!isBoss)player.spawned++;return e}
 
@@ -829,12 +868,12 @@ function killEnemy(e,byNova,creditPid){e.dead=true;
   addText(ex,ey-30,"+"+pts,e.type==="boss"?"#ffe95a":"#fff",e.type==="boss"?34:19);
   if(e.type==="boss"){sfx.bigBoom();shake=Math.max(shake,16);
     showBanner("DREADNOUGHT DOWN","+ "+pts+" points");dropPickup(e,"repair");dropPickup(e,"ammo")}
-  else{sfx.boom();if(!byNova&&Math.random()<.22)dropPickup(e)}
+  else{sfx.boom();if(!byNova&&Math.random()<.32)dropPickup(e)}
   updateHUD()}
 function dropPickup(e,forced){var kinds=["ammo","ammo","repair","rapid"];
   pickups.push({id:++eidSeq,yaw:e.yaw,pitch:e.pitch,dist:9,size:.34,kind:forced||kinds[Math.floor(rand(0,kinds.length))],t:0,life:7,dead:false})}
 function applyPickup(p){sfx.power();flashEl("healFlash");project(p);
-  if(p.kind==="repair"){player.hp=clamp(player.hp+30,0,player.maxHp);addText(p.sx,p.sy,"+30 HP","#2dff9d",22)}
+  if(p.kind==="repair"){player.hp=clamp(player.hp+50,0,player.maxHp);addText(p.sx,p.sy,"+50 HP","#2dff9d",22)}
   else if(p.kind==="rapid"){WEAPONS.forEach(function(w){player.reserve[w.id]+=Math.round(w.refill/2)});
     player.nova=clamp(player.nova+25,0,100);addText(p.sx,p.sy,"NOVA +25% · AMMO","#ffe95a",20)}
   else{WEAPONS.forEach(function(w){player.reserve[w.id]+=w.refill});addText(p.sx,p.sy,"AMMO RESTOCKED","#ffe95a",21)}
@@ -869,7 +908,7 @@ function hurtEnemy(e,dmg,byPlayer,creditPid){e.hp-=dmg;e.flash=.18;e.hitPop=1;pr
 /* Strong aim assist: the ONE target nearest the crosshair centre inside a
    generous cone. Drones, orbs and crates compete on centre distance only,
    so an orb off to the side can never steal a shot meant for a drone. */
-function snapRadius(){return clamp(Math.min(W,H)*(aiming?.47:.43),155,255)}
+function snapRadius(){return clamp(Math.min(W,H)*(aiming?.66:.6),230,400)}
 function getAimTarget(){if(state!=="playing")return null;
   var R=snapRadius(),best=null;
   function consider(kind,o,penalty){if(!o||o.dead)return;project(o);if(!o.onScreen)return;
@@ -878,13 +917,140 @@ function getAimTarget(){if(state!=="playing")return null;
     var score=d-(o.sr||0)*.15+penalty;
     if(!best||score<best.score)best={kind:kind,obj:o,dist:d,score:score}}
   enemies.forEach(function(e){consider("enemy",e,0)});
-  orbs.forEach(function(o){consider("orb",o,26)});
-  pickups.forEach(function(p){consider("pickup",p,18)});
+  if(isVersus())buildAvatars().forEach(function(a){consider("player",a,-14)});
+  orbs.forEach(function(o){consider("orb",o,44)});
+  pickups.forEach(function(p){consider("pickup",p,34)});
   return best}
+
+
+/* ================= VERSUS: friends fight EACH OTHER, no drones =================
+   Host-authoritative. Every opponent stands in front of you as an avatar
+   with name + HP; their phone turning strafes their avatar, so movement
+   dodges. Kill = 1 point, respawn in 3s, first to 5 kills (or best score
+   at 3:00) wins. */
+function fmtTime(sec){sec=Math.max(0,Math.ceil(sec));
+  return Math.floor(sec/60)+":"+(sec%60<10?"0":"")+(sec%60)}
+function versusRecords(){
+  if(mp.role==="host")return mpPlayerOrder.map(function(id){return versus.players[id]})
+    .filter(function(r){return !!r});
+  return mpVersusPlayers}
+function buildAvatars(){
+  var recs=versusRecords(),myIdx=0;
+  recs.forEach(function(r,i){if(r.id===mp.myId)myIdx=i});
+  return recs.filter(function(r){return r.id!==mp.myId}).map(function(r){
+    var idx=recs.indexOf(r);
+    var slot=clamp(idx-myIdx,-2,2)*.52;if(slot===0)slot=.52;
+    return{id:r.id,name:r.name,hp:r.hp,maxHp:100,kills:r.kills,deaths:r.deaths,
+      alive:!!r.alive,respawnT:r.respawnT||0,invuln:(r.invulnT||0)>0,
+      color:PLAYER_COLORS[idx%PLAYER_COLORS.length],
+      yaw:wrapAngle(slot+clamp(wrapAngle(r.yaw||0),-1,1)*.5+Math.sin(time*1.25+idx*2.1)*.045),
+      pitch:.03+clamp(r.pitch||0,-.6,.6)*.35,
+      dist:10,size:1.62,dead:!r.alive,ph:idx*1.7,flash:r.flash||0}})}
+function versusName(id){
+  var recs=versusRecords();
+  for(var i=0;i<recs.length;i++)if(recs[i].id===id)return recs[i].name;
+  if(id===mp.myId)return room.callsign;
+  var peer=mp.peers[id];return peer?peer.name:"FRIEND"}
+function syncVersusPlayers(){
+  if(mp.role!=="host")return;
+  var me=versus.players[mp.myId];
+  if(me&&player){player.hp=me.hp;player.kills=me.kills;player.deaths=me.deaths;
+    player.score=me.score;player.down=!me.alive}
+  mpPeerList().forEach(function(x){var r=versus.players[x.id];if(!r)return;
+    x.player.hp=r.hp;x.player.kills=r.kills;x.player.deaths=r.deaths;
+    x.player.score=r.score;x.player.down=!r.alive})}
+function startVersusHost(){
+  versus={timeLeft:VERSUS_TIME,players:{},over:false};
+  mpPlayerOrder=[mp.myId];
+  versus.players[mp.myId]={id:mp.myId,name:room.callsign,hp:100,kills:0,deaths:0,
+    score:0,alive:true,respawnT:0,invulnT:1,yaw:viewYaw,pitch:viewPitch,lastHit:-9,flash:0};
+  mpPeerList().forEach(function(x){
+    mpPlayerOrder.push(x.id);
+    versus.players[x.id]={id:x.id,name:x.name,hp:100,kills:0,deaths:0,score:0,
+      alive:true,respawnT:0,invulnT:1,yaw:x.vyaw||0,pitch:x.vpitch||0,lastHit:-9,flash:0};
+    x.spectating=false});
+  enemies=[];orbs=[];pickups=[];
+  if(player){player.maxHp=100;player.hp=100}
+  syncVersusPlayers()}
+function damageVersus(targetId,amount,attackerId){
+  if(mp.role!=="host"||versus.over)return;
+  var rec=versus.players[targetId],atk=versus.players[attackerId];
+  if(!rec||!rec.alive||targetId===attackerId)return;
+  if(rec.invulnT>0){
+    if(attackerId===mp.myId)addText(W/2,H*.4,rec.name+" IS SPAWN-SHIELDED","#9fd8ff",16);
+    return}
+  var shielded=targetId===mp.myId?(shielding&&player.energy>0):
+    !!(mp.peers[targetId]&&mp.peers[targetId].shielding);
+  if(shielded){amount=Math.round(amount*.25);
+    if(targetId===mp.myId){sfx.block();addText(W/2,H*.42,"BLOCKED","#2dff9d",18)}
+    else if(mp.peers[targetId])mpSend(mp.peers[targetId],{t:"blocked"})}
+  rec.hp-=amount;rec.lastHit=time;rec.flash=.22;
+  var kill=rec.hp<=0;
+  if(kill){rec.hp=0;rec.alive=false;rec.respawnT=3;rec.deaths++;
+    if(atk){atk.kills++;atk.score+=500}
+    showBanner("💀 "+versusName(attackerId)+" DOWNED "+rec.name,
+      versusName(attackerId)+" has "+(atk?atk.kills:0)+" kill(s) · first to "+VERSUS_WIN_KILLS+" wins · "+rec.name+" respawns in 3s");
+    sfx.bigBoom()}
+  else if(attackerId===mp.myId)sfx.hit();
+  if(attackerId===mp.myId){hitmarkT=.24;hitmarkKill=kill;
+    player.nova=clamp(player.nova+(kill?34:6),0,100)}
+  if(targetId===mp.myId){flashEl("damageFlash");sfx.hurt();
+    shake=Math.max(shake,reducedMotion?2:10);
+    if(kill){firing=false;addText(W/2,H*.38,"DOWNED BY "+versusName(attackerId)+" — RESPAWN IN 3s","#ff8fa8",20)}}
+  syncVersusPlayers();
+  mpBroadcast({t:"vhit",targetId:targetId,attackerId:attackerId,
+    attackerName:versusName(attackerId),hp:rec.hp,kill:kill});
+  mpBroadcastState();updateHUD();
+  if(kill&&atk&&atk.kills>=VERSUS_WIN_KILLS)endVersus(attackerId)}
+function endVersus(winnerId){
+  if(versus.over)return;versus.over=true;
+  var name=versusName(winnerId);
+  mpBroadcast({t:"vend",winnerId:winnerId,winnerName:name,players:mpPlayersArray()});
+  versusGameOver(name,winnerId)}
+function versusGameOver(name,winnerId){
+  state="over";firing=false;aiming=false;
+  document.body.classList.remove("playing");
+  $("fireBtn").classList.remove("held");$("aimBtn").classList.remove("held");
+  sfx.bigBoom();
+  var mine=winnerId===mp.myId;
+  mp.suppress=true;
+  showBanner(mine?"🏆 YOU WIN!":"🏆 "+name+" WINS",
+    mine?"Versus champion — your friends want a rematch":"Versus over — rematch?");
+  mp.suppress=false;
+  if(player&&player.score>best)best=player.score;
+  $("overKicker").textContent="Versus match over";
+  $("overTitle").textContent=mine?"🏆 YOU WIN!":name+" WINS";
+  $("stScore").textContent=player?player.score.toLocaleString():"0";
+  $("stWave").textContent=player?player.kills:0;$("stWaveK").textContent="Your kills";
+  $("stKills").textContent=player?(player.deaths||0):0;$("stKillsK").textContent="Your deaths";
+  $("stAcc").textContent=(player&&player.shots?Math.round(player.hits/player.shots*100):0)+"%";
+  $("newBest").hidden=true;
+  $("bestLine").hidden=best<=0;$("bestScore").textContent=best.toLocaleString();
+  setTimeout(function(){if(state==="over")show("overMenu")},1100)}
+function hostVersusUpdate(dt){
+  if(versus.over)return;
+  versus.timeLeft-=dt;
+  var me=versus.players[mp.myId];
+  if(me){me.yaw=viewYaw;me.pitch=viewPitch}
+  mpPeerList().forEach(function(x){var r=versus.players[x.id];if(!r)return;
+    r.yaw=x.vyaw||0;r.pitch=x.vpitch||0});
+  versusRecords().forEach(function(r){
+    if(r.flash>0)r.flash-=dt;
+    if(r.invulnT>0)r.invulnT-=dt;
+    if(!r.alive){r.respawnT-=dt;
+      if(r.respawnT<=0){r.alive=true;r.hp=100;r.invulnT=1.6;r.lastHit=time;
+        if(r.id===mp.myId){mp.suppress=true;showBanner("YOU ARE BACK","Spawn shield on — go get them!");mp.suppress=false;sfx.power()}
+        else if(mp.peers[r.id])mpSend(mp.peers[r.id],{t:"vrespawn"});
+        mpBroadcastState()}}
+    else if(r.hp<100&&time-r.lastHit>3.5)r.hp=Math.min(100,r.hp+2.4*dt)});
+  syncVersusPlayers();
+  if(versus.timeLeft<=0){
+    var recs=versusRecords().slice().sort(function(a,b){return b.kills-a.kills});
+    if(recs.length)endVersus(recs[0].id)}}
 
 function startReload(){var w=WEAPONS[curWpn];
   if(reloadT>0||player.mag[w.id]>=w.mag||player.reserve[w.id]<=0)return;
-  reloadT=1.15;sfx.reload();$("reloadHint").style.display="block";updateHUD()}
+  reloadT=.8;sfx.reload();$("reloadHint").style.display="block";updateHUD()}
 function finishReload(){var w=WEAPONS[curWpn];
   var need=w.mag-player.mag[w.id],take=Math.min(need,player.reserve[w.id]);
   player.mag[w.id]+=take;player.reserve[w.id]-=take;
@@ -902,19 +1068,31 @@ function shoot(){
   sfx[w.id]();muzzleT=.06;
   if(mp.role==="host")mpBroadcast({t:"shot",pid:mp.myId,name:room.callsign,weapon:w.id});
   recoil=w.kind==="scatter"||w.kind==="rocket"?16:w.kind==="rail"?12:6;
+  /* lock first: the gun swings onto the locked target, then the tracer
+     leaves the muzzle straight for that drone / friend */
+  var target=getAimTarget();lockTarget=target;snapGunAim(target);
   var m=gunMuzzle(),cx=W/2,cy=H/2,hitSomething=false;
   shells.push({x:m.x+gunScale()*300,y:m.y+gunScale()*36,vx:rand(90,190),vy:rand(-190,-90),rot:rand(0,6),t:0});
-  /* every shot goes through the centre crosshair, then snaps to the locked
-     target nearest that centre — slightly off-centre still hits THAT drone */
-  var target=getAimTarget();lockTarget=target;
   var primary=target&&target.kind==="enemy"?target.obj:null;
   var ix=target?target.obj.sx:cx,iy=target?target.obj.sy:cy;
 
-  if(target&&target.kind==="orb"&&w.kind!=="rocket"){
+  if(target&&target.kind==="player"){hitSomething=true;
+    bolts.push({x1:m.x,y1:m.y,x2:ix,y2:iy,t:0,color:"#ffd76a",width:3,tracer:true});
+    if(w.kind==="rocket"){
+      explode(ix,iy,"#ff9a3d",42,1.5);explode(ix,iy,"#ffe95a",22,1);
+      shake=Math.max(shake,reducedMotion?2:8);
+      buildAvatars().forEach(function(a){if(!a.alive)return;project(a);
+        if(a.onScreen&&Math.hypot(a.sx-ix,a.sy-iy)<200)damageVersus(a.id,w.vdmg,mp.myId)});
+    }else{
+      if(w.kind==="scatter")for(var sp=0;sp<4;sp++)
+        bolts.push({x1:m.x,y1:m.y,x2:ix+rand(-70,70),y2:iy+rand(-55,55),t:0,color:"#ffd76a",width:1.8,tracer:true});
+      explode(ix,iy,target.obj.color,14,.8);
+      damageVersus(target.obj.id,w.vdmg,mp.myId)}
+  }else if(target&&target.kind==="orb"&&w.kind!=="rocket"){
     target.obj.dead=true;hitSomething=true;hitmarkT=.24;hitmarkKill=false;
     player.score+=Math.round(50*multiplier());
     explode(ix,iy,"#ffe95a",16,.8);addText(ix,iy-20,"+50","#ffe95a",16);
-    bolts.push({x1:m.x,y1:m.y,x2:ix,y2:iy,t:0,color:"#ffd76a",width:2.5,tracer:true});
+    bolts.push({x1:m.x,y1:m.y,x2:ix,y2:iy,t:0,color:"#ffd76a",width:3,tracer:true});
   }else if(w.kind==="rocket"){hitSomething=!!target;
     bolts.push({x1:m.x,y1:m.y,x2:ix,y2:iy,t:0,color:w.color,width:9});
     explode(ix,iy,"#ff9a3d",42,1.5);explode(ix,iy,"#ffe95a",22,1);
@@ -922,6 +1100,8 @@ function shoot(){
     enemies.forEach(function(e){if(e.dead)return;project(e);
       if(e.onScreen&&Math.hypot(e.sx-ix,e.sy-iy)<175+e.sr*.4){hurtEnemy(e,w.dmg,true);splashed++}});
     orbs.forEach(function(o){project(o);if(o.onScreen&&Math.hypot(o.sx-ix,o.sy-iy)<175)o.dead=true});
+    if(isVersus())buildAvatars().forEach(function(a){if(!a.alive)return;project(a);
+      if(a.onScreen&&Math.hypot(a.sx-ix,a.sy-iy)<200){damageVersus(a.id,w.vdmg,mp.myId);splashed++}});
     if(splashed)hitSomething=true;else player.combo=Math.max(0,player.combo-1);
   }else if(primary){hitSomething=true;
     if(w.kind==="scatter"){
@@ -947,7 +1127,7 @@ function shoot(){
       chain.forEach(function(e,i){bolts.push({x1:px,y1:py,x2:e.sx,y2:e.sy,t:0,color:w.color,width:3.5,jagged:true});
         px=e.sx;py=e.sy;hurtEnemy(e,i===0?w.dmg:1,true)});
     }else{
-      bolts.push({x1:m.x,y1:m.y,x2:primary.sx,y2:primary.sy,t:0,color:"#ffd76a",width:2.5,tracer:true});
+      bolts.push({x1:m.x,y1:m.y,x2:primary.sx,y2:primary.sy,t:0,color:"#ffd76a",width:3,tracer:true});
       hurtEnemy(primary,w.dmg,true)}
   }else if(target&&target.kind==="pickup"){
     target.obj.dead=true;hitSomething=true;hitmarkT=.24;hitmarkKill=false;
@@ -965,6 +1145,10 @@ function fireNova(){if(state!=="playing"||player.down)return;
     player.nova=0;sfx.nova();novaRing={r:10,t:0};mpGuestSend({t:"nova"});updateHUD();return}
   if(player.nova<100){toast("Nova still charging — keep shooting! ("+Math.floor(player.nova)+"%)");return}
   player.nova=0;sfx.nova();shake=Math.max(shake,reducedMotion?3:14);novaRing={r:10,t:0};
+  if(isVersus()){
+    buildAvatars().forEach(function(a){if(a.alive)damageVersus(a.id,30,mp.myId)});
+    hitmarkT=.3;hitmarkKill=false;
+    addText(W/2,H*.36,"✦ NOVA BLAST ✦","#ffe95a",38);updateHUD();return}
   orbs.forEach(function(o){o.dead=true});
   enemies.slice().forEach(function(e){if(!e.dead){e.hp-=7;e.flash=.15;if(e.hp<=0)killEnemy(e,true)}});
   hitmarkT=.3;hitmarkKill=true;addText(W/2,H*.36,"✦ ROOM NOVA ✦","#ffe95a",38);updateHUD()}
@@ -988,10 +1172,19 @@ function updateHUD(){if(!player)return;var w=WEAPONS[curWpn];
   $("hpText").textContent=Math.ceil(player.hp)+" HP";
   $("ammoText").innerHTML=player.mag[w.id]+"<small>/"+player.reserve[w.id]+"</small>";
   $("ammoFill").style.height=clamp(player.mag[w.id]/w.mag*100,0,100)+"%";
-  $("waveNum").textContent="WAVE "+Math.max(1,player.wave);
-  var remaining=enemies.filter(function(e){return !e.dead}).length+(player.quota-player.spawned);
-  $("hostiles").textContent="HOSTILES "+Math.max(0,remaining);
-  $("combo").textContent=player.combo>=3?"COMBO ×"+multiplier().toFixed(1):"";
+  if(isVersus()){
+    $("waveNum").textContent="⚔ VERSUS · FIRST TO "+VERSUS_WIN_KILLS;
+    var tl=mp.role==="host"?versus.timeLeft:mpVersusTimeLeft;
+    var scoreLine=versusRecords().map(function(r){
+      return (r.id===mp.myId?"YOU":r.name)+" "+r.kills}).join("  —  ");
+    $("hostiles").textContent=(scoreLine||"VERSUS")+"  ·  ⏱ "+fmtTime(tl);
+    $("combo").textContent=player.down?"💀 DOWN — RESPAWNING…":"";
+  }else{
+    $("waveNum").textContent="WAVE "+Math.max(1,player.wave);
+    var remaining=enemies.filter(function(e){return !e.dead}).length+(player.quota-player.spawned);
+    $("hostiles").textContent="HOSTILES "+Math.max(0,remaining);
+    $("combo").textContent=player.combo>=3?"COMBO ×"+multiplier().toFixed(1):"";
+  }
   $("novaPct").textContent=Math.floor(player.nova)+"%";
   $("novaBtn").classList.toggle("ready",player.nova>=100);
   $("gunName").textContent=w.name+(reloadT>0?" · RELOADING":"");
@@ -1013,25 +1206,41 @@ function update(dt){time+=dt;gunBob+=dt*(firing?9:2.2);
   if(muzzleT>0)muzzleT-=dt;
   if(hitmarkT>0)hitmarkT-=dt;
   if(state==="playing"){lockTarget=getAimTarget();
-    /* gentle magnetism while holding AIM: view eases toward the locked drone */
-    if(aiming&&lockTarget&&lockTarget.kind==="enemy"){
+    /* strong magnetism while aiming/firing: view eases onto the locked
+       drone or friend so keeping them centred is easy */
+    if((aiming||firing)&&lockTarget&&(lockTarget.kind==="enemy"||lockTarget.kind==="player")){
       var le=lockTarget.obj,dyaw=wrapAngle(le.yaw-viewYaw),dpitch=le.pitch-viewPitch;
-      var pull=Math.min(1,dt*1.15);
+      var pull=Math.min(1,dt*(aiming?2.4:1.3));
       if(gyroOn){dragOffYaw=wrapAngle(dragOffYaw+dyaw*pull);
         dragOffPitch=clamp(dragOffPitch+dpitch*pull,-1.1,1.1)}
       else{manualYaw=wrapAngle(manualYaw+dyaw*pull);
         manualPitch=clamp(manualPitch+dpitch*pull,-1.1,1.1)}}}
+  /* gun viewmodel tracking: ease the aim point onto the locked target
+     (fast, so the rifle visibly swings to point at the drone/friend),
+     back to the crosshair when nothing is locked */
+  (function(){
+    var dx2=W/2,dy2=H/2;
+    if(state==="playing"&&lockTarget&&lockTarget.obj&&!lockTarget.obj.dead){
+      project(lockTarget.obj);
+      dx2=clamp(lockTarget.obj.sx,40,W-40);dy2=clamp(lockTarget.obj.sy,40,H-60)}
+    if(!gunAim.init){gunAim.x=dx2;gunAim.y=dy2;gunAim.init=true}
+    var k=Math.min(1,dt*14);
+    gunAim.x=lerp(gunAim.x,dx2,k);gunAim.y=lerp(gunAim.y,dy2,k)})();
   if(recoil>0)recoil=Math.max(0,recoil-dt*95);
   ambient.forEach(function(a){a.yaw=wrapAngle(a.yaw+a.vx*dt);a.ph+=dt*2.4;a.rot+=dt*18;
     if(Math.abs(wrapAngle(a.yaw-viewYaw))>1.4)a.vx=-a.vx});
   particles=particles.filter(function(p){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=130*dt;p.vx*=(1-dt*1.6);return p.t<p.life});
-  bolts=bolts.filter(function(b){b.t+=dt;return b.t<.11});
+  bolts=bolts.filter(function(b){b.t+=dt;return b.t<.17});
   texts=texts.filter(function(t){t.t+=dt;t.y-=44*dt;return t.t<t.life});
   shells=shells.filter(function(s){s.t+=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=620*dt;s.rot+=dt*14;return s.t<.8&&s.y<H+20});
   if(novaRing){novaRing.t+=dt;novaRing.r+=dt*Math.max(W,H)*1.7;if(novaRing.t>.75)novaRing=null}
   if(state!=="playing")return;
 
   if(mp.role==="guest"){
+    if(isVersus()){mpVersusTimeLeft=Math.max(0,mpVersusTimeLeft-dt);
+      vposT-=dt;
+      if(vposT<=0){vposT=.1;mpGuestSend({t:"vpos",yaw:viewYaw,pitch:viewPitch})}}
+    hudT-=dt;if(hudT<=0){hudT=.25;updateHUD()}
     player.cool-=dt;
     if(reloadT>0){reloadT-=dt;if(reloadT<=0)finishReload()}
     if(player.comboT>0){player.comboT-=dt;if(player.comboT<=0)player.combo=0}
@@ -1057,14 +1266,21 @@ function update(dt){time+=dt;gunBob+=dt*(firing?9:2.2);
     if(player.energy===0){shielding=false;$("shieldBtn").classList.remove("held");toast("Shield energy depleted!")}}
   else player.energy=Math.min(100,player.energy+13*dt);
   if(firing&&WEAPONS[curWpn].auto)shoot();
+  /* generous regen so a few hits never end the run */
+  if(!isVersus()&&!player.down&&player.hp>0)
+    player.hp=Math.min(player.maxHp,player.hp+(room.diff==="rookie"?3.2:1.9)*dt);
+  if(mp.role==="host"&&!isVersus())mpPeerList().forEach(function(x){
+    if(!x.player.down)x.player.hp=Math.min(150,x.player.hp+3*dt)});
+  hudT-=dt;if(hudT<=0){hudT=.25;updateHUD()}
+  if(isVersus()){hostVersusUpdate(dt);return}
 
   /* BUD-BOT never damages drones: a drone only leaves when YOU kill it
      (or it reaches you) — no off-screen kills that look like vanishing. */
 
   if(waveState==="fight"&&player.spawned<player.quota){spawnTimer-=dt;
-    var aliveCap=3+Math.min(5,player.wave);
+    var aliveCap=2+Math.min(3,Math.floor((player.wave-1)/2));
     if(spawnTimer<=0&&enemies.length<aliveCap){spawnEnemy(pickType(),false);
-      spawnTimer=clamp(1.5-player.wave*.09,.45,1.5)*rand(.7,1.3)}}
+      spawnTimer=clamp(2.3-player.wave*.13,1,2.3)*rand(.8,1.3)}}
 
   enemies.forEach(function(e){if(e.dead)return;
     e.ph+=dt*3;e.rot+=dt*22;if(e.flash>0)e.flash-=dt;if(e.hitPop>0)e.hitPop=Math.max(0,e.hitPop-dt*5);var t=TYPES[e.type];
@@ -1102,14 +1318,14 @@ function update(dt){time+=dt;gunBob+=dt*(firing?9:2.2);
         else e.hoverT=2.5; /* behind/side: wait, it will circle back in front */
       }
       if(t.shoot>0){e.shootT-=dt;
-        if(e.shootT<=0){e.shootT=rand(2.2,3.8)/t.shoot*(e.type==="boss"?.55:1);
+        if(e.shootT<=0){e.shootT=rand(3.4,5.4)/t.shoot*(e.type==="boss"?.6:1);
           project(e);
-          orbs.push({id:++eidSeq,yaw:e.yaw,pitch:e.pitch,dist:e.dist,size:.34,speed:rand(3.7,4.5)+Math.min(1.2,player.wave*.12),
+          orbs.push({id:++eidSeq,yaw:e.yaw,pitch:e.pitch,dist:e.dist,size:.34,speed:rand(2.5,3.1)+Math.min(.7,player.wave*.07),
             dmg:e.dmg,color:e.type==="boss"?"#ff3355":"#ffe95a",dead:false,ph:rand(0,6),targetPid:pickTargetPid()});
           if(e.onScreen)sfx.orb();
           if(e.type==="boss")for(var bi=0;bi<2;bi++)
             orbs.push({id:++eidSeq,yaw:wrapAngle(e.yaw+rand(-.16,.16)),pitch:e.pitch+rand(-.1,.1),dist:e.dist,
-              size:.3,speed:rand(4,5),dmg:e.dmg,color:"#ff3355",dead:false,ph:rand(0,6),targetPid:pickTargetPid()})}}
+              size:.3,speed:rand(2.8,3.6),dmg:e.dmg,color:"#ff3355",dead:false,ph:rand(0,6),targetPid:pickTargetPid()})}}
       if(e.type==="boss"){e.minionT-=dt;
         if(e.minionT<=0){e.minionT=6;var m=spawnEnemy(Math.random()<.5?"drone":"stinger",false);
           m.yaw=wrapAngle(viewYaw+rand(-.8,.8));m.dist=Math.max(m.dist,e.dist+4);player.spawned--;
@@ -1132,12 +1348,12 @@ function update(dt){time+=dt;gunBob+=dt*(firing?9:2.2);
   if(waveState==="fight"&&player.spawned>=player.quota&&enemies.length===0){
     waveState="clear";waveClearT=2.2;
     var bonus=250*player.wave;player.score+=bonus;
-    if(player.down){player.down=false;player.hp=50;showBanner("YOU ARE BACK UP","Revived by your team")}
-    else player.hp=clamp(player.hp+12,0,player.maxHp);
+    if(player.down){player.down=false;player.hp=90;showBanner("YOU ARE BACK UP","Revived by your team")}
+    else player.hp=clamp(player.hp+30,0,player.maxHp);
     mpPeerList().forEach(function(x){
-      if(x.player.down){x.player.down=false;x.spectating=false;x.player.hp=50;mpSend(x,{t:"revived"})}
-      else x.player.hp=clamp(x.player.hp+12,0,100)});
-    showBanner("WAVE "+player.wave+" CLEAR","+ "+bonus+" · hull +12");sfx.power();updateHUD()}
+      if(x.player.down){x.player.down=false;x.spectating=false;x.player.hp=90;mpSend(x,{t:"revived"})}
+      else x.player.hp=clamp(x.player.hp+30,0,150)});
+    showBanner("WAVE "+player.wave+" CLEAR","+ "+bonus+" · hull +30");sfx.power();updateHUD()}
   if(waveState==="clear"){waveClearT-=dt;if(waveClearT<=0)startWave(player.wave+1)}
 }
 
@@ -1238,19 +1454,117 @@ function drawDrone(e){
     ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(x-w2/2,y+r*1.25,w2,6);
     ctx.fillStyle="#ff3355";ctx.fillRect(x-w2/2,y+r*1.25,w2*clamp(e.hp/e.maxHp,0,1),6)}
 }
+
+/* Versus opponent: armoured jetpack soldier hovering in front of you,
+   name + HP bar overhead, spawn shield bubble, ghost while respawning */
+function drawOpponent(a){
+  project(a);if(!a.onScreen)return;
+  var bobY=Math.sin(time*2.6+a.ph)*6;
+  var x=a.sx,y=a.sy+bobY,r=clamp(a.sr,30,H*.17);
+  ctx.save();ctx.translate(x,y);
+  if(!a.alive)ctx.globalAlpha=.38;
+  if(a.flash>0){ctx.shadowColor="#ffffff";ctx.shadowBlur=26}
+  /* jetpack flames */
+  [-1,1].forEach(function(sd){
+    var fx=sd*r*.52,fy=r*.62,fl=r*(.5+Math.sin(time*17+a.ph+sd)*.14);
+    var fg=ctx.createLinearGradient(fx,fy,fx,fy+fl);
+    fg.addColorStop(0,"rgba(255,240,190,.95)");fg.addColorStop(.4,"rgba(255,150,50,.8)");
+    fg.addColorStop(1,"rgba(255,80,20,0)");
+    ctx.fillStyle=fg;ctx.beginPath();
+    ctx.moveTo(fx-r*.13,fy);ctx.lineTo(fx+r*.13,fy);ctx.lineTo(fx,fy+fl);
+    ctx.closePath();ctx.fill()});
+  /* legs */
+  ctx.strokeStyle="#22262d";ctx.lineWidth=r*.17;ctx.lineCap="round";
+  [-1,1].forEach(function(sd){ctx.beginPath();
+    ctx.moveTo(sd*r*.2,r*.42);ctx.lineTo(sd*r*.3,r*.86);
+    ctx.lineTo(sd*r*.36,r*1.08);ctx.stroke()});
+  /* jetpack tanks */
+  [-1,1].forEach(function(sd){
+    metal(sd*r*.52-r*.15,-r*.42,r*.3,r*1.05,"#6b747f","#2c3138")});
+  /* torso armour in player colour */
+  var tg=ctx.createLinearGradient(0,-r*.55,0,r*.55);
+  tg.addColorStop(0,a.flash>0?"#ffffff":a.color);tg.addColorStop(.55,"#39404a");tg.addColorStop(1,"#1d2127");
+  ctx.fillStyle=tg;ctx.beginPath();
+  ctx.moveTo(-r*.46,-r*.5);ctx.lineTo(r*.46,-r*.5);ctx.lineTo(r*.34,r*.52);
+  ctx.lineTo(-r*.34,r*.52);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.45)";ctx.lineWidth=Math.max(1.4,r*.03);ctx.stroke();
+  ctx.fillStyle=a.color;ctx.shadowColor=a.color;ctx.shadowBlur=12;
+  ctx.beginPath();ctx.arc(0,-r*.08,r*.13,0,6.283);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle="rgba(0,0,0,.4)";ctx.fillRect(-r*.34,r*.3,r*.68,r*.1);
+  /* arms + rifle pointed at you */
+  ctx.strokeStyle="#2c3138";ctx.lineWidth=r*.16;
+  ctx.beginPath();ctx.moveTo(-r*.44,-r*.36);ctx.lineTo(-r*.2,r*.08);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(r*.44,-r*.36);ctx.lineTo(r*.22,-r*.02);ctx.stroke();
+  ctx.save();ctx.translate(r*.05,r*.02);ctx.rotate(-.1);
+  metal(-r*.55,-r*.09,r*1.05,r*.18,"#59626d","#22262d");
+  ctx.fillStyle="#0d0f12";ctx.beginPath();
+  ctx.ellipse(-r*.55,0,r*.05,r*.09,0,0,6.283);ctx.fill();
+  ctx.fillStyle=a.color;ctx.fillRect(-r*.2,-r*.16,r*.3,r*.06);
+  ctx.restore();
+  /* helmet + visor */
+  var hg=ctx.createLinearGradient(0,-r*1.15,0,-r*.5);
+  hg.addColorStop(0,a.flash>0?"#fff":"#7b848f");hg.addColorStop(1,"#2c3138");
+  ctx.fillStyle=hg;ctx.beginPath();
+  ctx.arc(0,-r*.82,r*.34,Math.PI,0);ctx.lineTo(r*.34,-r*.52);ctx.lineTo(-r*.34,-r*.52);
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle=a.color;ctx.lineWidth=Math.max(2,r*.05);
+  ctx.beginPath();ctx.arc(0,-r*.82,r*.34,Math.PI*1.05,Math.PI*1.95);ctx.stroke();
+  ctx.fillStyle="#0a1420";rr(-r*.27,-r*.92,r*.54,r*.24,r*.1);ctx.fill();
+  ctx.fillStyle="#ff2233";ctx.shadowColor="#ff2233";ctx.shadowBlur=10;
+  rr(-r*.2,-r*.85,r*.4,r*.09,r*.04);ctx.fill();ctx.shadowBlur=0;
+  /* spawn shield bubble */
+  if(a.invuln&&a.alive){
+    ctx.strokeStyle="rgba(120,220,255,.85)";ctx.lineWidth=3;
+    ctx.shadowColor="#54d8ff";ctx.shadowBlur=16;
+    ctx.beginPath();ctx.arc(0,-r*.05,r*1.28,time*1.6,time*1.6+4.8);ctx.stroke();
+    ctx.beginPath();ctx.arc(0,-r*.05,r*1.28,time*1.6+Math.PI,time*1.6+Math.PI+2);ctx.stroke();
+    ctx.shadowBlur=0}
+  ctx.restore();
+  /* name + HP bar + kills overhead */
+  var bw=Math.max(84,r*1.9),by=y-r*1.62;
+  ctx.save();ctx.textAlign="center";
+  ctx.font="900 "+clamp(r*.34,14,22)+"px Orbitron,sans-serif";
+  ctx.fillStyle=a.alive?"#ffffff":"#ff8fa8";
+  ctx.shadowColor="rgba(0,0,0,.95)";ctx.shadowBlur=7;
+  ctx.fillText((a.alive?"":"💀 ")+a.name+"  ⚔"+a.kills,x,by);
+  ctx.shadowBlur=0;
+  ctx.fillStyle="rgba(0,0,0,.6)";rr(x-bw/2,by+7,bw,10,5);ctx.fill();
+  var frac=clamp(a.hp/100,0,1);
+  ctx.fillStyle=frac>.5?"#2dff9d":frac>.25?"#ffe95a":"#ff3355";
+  if(frac>0){rr(x-bw/2,by+7,bw*frac,10,5);ctx.fill()}
+  ctx.strokeStyle="rgba(255,255,255,.7)";ctx.lineWidth=1.4;rr(x-bw/2,by+7,bw,10,5);ctx.stroke();
+  ctx.font="700 12px Rajdhani,sans-serif";ctx.fillStyle="#fff";
+  ctx.shadowColor="#000";ctx.shadowBlur=5;
+  ctx.fillText(a.alive?Math.ceil(a.hp)+" HP":"RESPAWN "+Math.ceil(a.respawnT)+"s",x,by+31);
+  /* red marker */
+  var my=by-26-Math.sin(time*5+a.ph)*3,ms=13;
+  ctx.fillStyle="#ff2233";ctx.shadowColor="#ff2233";ctx.shadowBlur=9;
+  ctx.beginPath();ctx.moveTo(x-ms,my-ms*.7);ctx.lineTo(x+ms,my-ms*.7);
+  ctx.lineTo(x,my+ms*.75);ctx.closePath();ctx.fill();
+  ctx.restore();
+}
 function drawEdgeMarkers(){
-  enemies.forEach(function(e){project(e);if(e.dead)return;
+  var list=enemies.slice();
+  if(isVersus())list=list.concat(buildAvatars().filter(function(a){return a.alive}));
+  list.forEach(function(e){project(e);if(e.dead)return;
     if(!e.behind&&e.sx>=0&&e.sx<=W&&e.sy>=0&&e.sy<=H)return;
     var ang=e.behind?(e.relYaw>0?0:Math.PI):Math.atan2(e.sy-H/2,e.sx-W/2);
     var mx=W/2+Math.cos(ang)*(W/2-54),my=H/2+Math.sin(ang)*(H/2-74);
     mx=clamp(mx,44,W-44);my=clamp(my,86,H-120);
     ctx.save();ctx.translate(mx,my);ctx.rotate(ang+Math.PI/2);
     ctx.fillStyle="#ff2233";ctx.shadowColor="#ff2233";ctx.shadowBlur=10;
-    var s=e.type==="boss"?19:13;
+    var s=e.type==="boss"?19:e.name?16:13;
     ctx.beginPath();ctx.moveTo(-s,-s*.7);ctx.lineTo(s,-s*.7);ctx.lineTo(0,s*.8);ctx.closePath();ctx.fill();
     ctx.restore()});
 }
 function drawDroneMarkersAboveGun(){
+  if(isVersus())buildAvatars().forEach(function(a){
+    if(!a.alive)return;project(a);
+    if(a.behind||a.sx<0||a.sx>W||a.sy<0||a.sy>H)return;
+    var r2=clamp(a.sr,30,H*.17),my2=a.sy-r2*1.95-Math.sin(time*5+a.ph)*3;
+    ctx.save();ctx.fillStyle="#ff2233";ctx.shadowColor="#ff2233";ctx.shadowBlur=9;
+    ctx.beginPath();ctx.moveTo(a.sx-13,my2-9);ctx.lineTo(a.sx+13,my2-9);
+    ctx.lineTo(a.sx,my2+10);ctx.closePath();ctx.fill();ctx.restore()});
   enemies.forEach(function(e){if(e.dead)return;project(e);
     if(e.behind||e.sx<0||e.sx>W||e.sy<0||e.sy>H)return;
     var r=Math.min(Math.max(e.sr,7),H*(e.type==="boss"?.2:.115));
@@ -1303,18 +1617,24 @@ function gunPose(){
   var hipSX=W*(landscape?.74:.84),hipSY=floorY*(landscape?.64:.60);
   var adsSX=W*(landscape?.74:.80),adsSY=floorY*(landscape?.51:.53);
   var bobX=Math.sin(gunBob)*1.6*(1-aimAmt),bobY=Math.abs(Math.cos(gunBob))*2.2*(1-aimAmt);
-  var reloadDip=reloadT>0?Math.sin((1.15-reloadT)/1.15*Math.PI)*30*s:0;
-  var sx=lerp(hipSX,adsSX,aimAmt)+gunAdj.x+bobX+recoil*s*.8;
-  var sy=lerp(hipSY,adsSY,aimAmt)+gunAdj.y+bobY+recoil*s*.5+reloadDip;
-  /* direction sight->muzzle in local space, and sight->crosshair on screen */
+  var reloadDip=reloadT>0?Math.sin((.8-reloadT)/.8*Math.PI)*30*s:0;
+  /* the rifle visibly swings onto the locked drone/friend: anchor shifts
+     a little toward the target and the barrel direction solves to the
+     target point (clamped so the gun never twists off-screen); with no
+     lock it points exactly at the centre crosshair as before */
+  var aimX=gunAim.init?gunAim.x:W/2,aimY=gunAim.init?gunAim.y:H/2;
+  var sx=lerp(hipSX,adsSX,aimAmt)+gunAdj.x+bobX+recoil*s*.8+clamp((aimX-W/2)*.10,-46,46);
+  var sy=lerp(hipSY,adsSY,aimAmt)+gunAdj.y+bobY+recoil*s*.5+reloadDip+clamp((aimY-H/2)*.08,-34,34);
+  /* direction sight->muzzle in local space, and sight->aim point on screen */
   var vx=b.mx-sg.x,vy=b.my-sg.y;
   var phi=Math.atan2(vy,vx);
-  var alpha=Math.atan2(H/2-sy,W/2-sx);
+  var alphaC=Math.atan2(H/2-sy,W/2-sx);
+  var alpha=alphaC+clamp(wrapAngle(Math.atan2(aimY-sy,aimX-sx)-alphaC),-.62,.62);
   var rot=alpha-phi+gunAdj.a*Math.PI/180+recoil*.0015+(reloadT>0?.06:0);
   var cos=Math.cos(rot),sin=Math.sin(rot);
   var ox=sx-(sg.x*cos-sg.y*sin)*s,oy=sy-(sg.x*sin+sg.y*cos)*s;
   var mx=sx+(vx*cos-vy*sin)*s,my=sy+(vx*sin+vy*cos)*s;
-  return{x:ox,y:oy,rot:rot,s:s,landscape:landscape,muzzleX:mx,muzzleY:my,sightX:sx,sightY:sy};
+  return{x:ox,y:oy,rot:rot,s:s,landscape:landscape,muzzleX:mx,muzzleY:my,sightX:sx,sightY:sy,aimX:aimX,aimY:aimY};
 }
 function gunMuzzle(){var p=gunPose();return{x:p.muzzleX,y:p.muzzleY}}
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
@@ -1490,14 +1810,17 @@ function drawGun(){
 
   /* sight line: red-dot -> muzzle -> centre crosshair, visible while
      aiming and while calibrating in pause, so alignment is checkable */
-  if(state==="paused"||aimAmt>.12){
+  if(state==="paused"||aimAmt>.12||(state==="playing"&&lockTarget&&!lockTarget.obj.dead)){
     ctx.save();
-    ctx.strokeStyle="rgba(255,34,51,"+(state==="paused"?.8:.45)+")";
-    ctx.lineWidth=state==="paused"?2:1.4;ctx.setLineDash([6,7]);
+    ctx.strokeStyle="rgba(255,34,51,"+(state==="paused"?.8:lockTarget?.55:.45)+")";
+    ctx.lineWidth=state==="paused"?2:1.6;ctx.setLineDash([6,7]);
     ctx.shadowColor="#ff2233";ctx.shadowBlur=6;
-    var dx=W/2-p.sightX,dy=H/2-p.sightY,dl=Math.hypot(dx,dy)||1;
+    /* along the true barrel direction (sight -> muzzle), extended to the
+       locked target / crosshair the gun is pointing at */
+    var dx=p.muzzleX-p.sightX,dy=p.muzzleY-p.sightY,dl=Math.hypot(dx,dy)||1;
+    var reach=Math.hypot(p.aimX-p.sightX,p.aimY-p.sightY)+42;
     ctx.beginPath();ctx.moveTo(p.sightX,p.sightY);
-    ctx.lineTo(W/2+dx/dl*46,H/2+dy/dl*46);ctx.stroke();ctx.setLineDash([]);
+    ctx.lineTo(p.sightX+dx/dl*reach,p.sightY+dy/dl*reach);ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle="#ff2233";
     ctx.beginPath();ctx.arc(p.sightX,p.sightY,3.4,0,6.283);ctx.fill();
     ctx.restore()}
@@ -1537,13 +1860,13 @@ function drawCrosshair(){
   var cx=W/2,cy=H/2;
   var locked=state==="playing"&&lockTarget&&!lockTarget.obj.dead?lockTarget:null;
   if(locked)project(locked.obj);
-  var col=!locked?"rgba(255,255,255,.95)":locked.kind==="enemy"?"#ff2233":"#ffe95a";
+  var col=!locked?"rgba(255,255,255,.95)":(locked.kind==="orb"||locked.kind==="pickup")?"#ffe95a":"#ff2233";
   /* faint snap-cone ring while aiming, so the assist zone is visible */
   if(aiming){ctx.save();ctx.strokeStyle=locked?"rgba(255,34,51,.35)":"rgba(255,255,255,.16)";
     ctx.lineWidth=1.5;ctx.setLineDash([7,9]);
     ctx.beginPath();ctx.arc(cx,cy,snapRadius(),0,6.283);ctx.stroke();ctx.restore()}
   /* lock brackets on the exact drone your shots will hit */
-  if(locked){var o=locked.obj,bs=clamp((o.sr||30)*1.75,36,130),arm=bs*.42;
+  if(locked){var o=locked.obj,bs=clamp((o.sr||30)*(locked.kind==="player"?1.5:1.75),36,150),arm=bs*.42;
     ctx.save();ctx.strokeStyle=col;ctx.lineWidth=3;ctx.lineCap="round";
     ctx.shadowColor=col;ctx.shadowBlur=10;
     [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(c){
@@ -1553,7 +1876,7 @@ function drawCrosshair(){
       ctx.lineTo(o.sx+c[0]*bs-c[0]*arm,o.sy+c[1]*bs);ctx.stroke()});
     ctx.font="900 12px Orbitron,sans-serif";ctx.textAlign="center";
     ctx.fillStyle=col;ctx.shadowBlur=6;
-    ctx.fillText(locked.kind==="enemy"?"LOCK":locked.kind==="orb"?"ORB":"CRATE",o.sx,o.sy-bs-9);
+    ctx.fillText(locked.kind==="player"?o.name:locked.kind==="enemy"?"LOCK":locked.kind==="orb"?"ORB":"CRATE",o.sx,o.sy-bs-9);
     ctx.restore()}
   var gap=locked?6:aiming?7:11,len=aiming?13:16;
   ctx.save();ctx.strokeStyle=col;ctx.lineWidth=locked?2.6:2;
@@ -1583,7 +1906,7 @@ function drawCrosshair(){
     ctx.restore()}
 }
 function drawBolts(){bolts.forEach(function(b){
-  var a=1-b.t/.11;ctx.save();ctx.globalAlpha=a;
+  var a=1-b.t/.17;ctx.save();ctx.globalAlpha=a;
   ctx.strokeStyle=b.color;ctx.lineWidth=b.width;ctx.lineCap="round";
   ctx.shadowColor=b.color;ctx.shadowBlur=b.tracer?7:14;
   ctx.beginPath();ctx.moveTo(b.x1,b.y1);
@@ -1605,6 +1928,7 @@ function draw(){
   }else{
     pickups.forEach(drawPickup);
     enemies.slice().sort(function(a,b){return b.dist-a.dist}).forEach(drawDrone);
+    if(isVersus())buildAvatars().forEach(drawOpponent);
     orbs.forEach(drawOrb);
   }
   drawBolts();
@@ -1791,11 +2115,13 @@ function mpBroadcast(msg){mpPeerList().forEach(function(x){mpSend(x,msg)})}
 function mpGuestSend(msg){
   try{if(mp.guestDc&&mp.guestDc.readyState==="open")mp.guestDc.send(JSON.stringify(msg))}catch(e){}}
 function mpPlayersArray(){
-  var arr=[{id:mp.myId,name:room.callsign,hp:Math.ceil(player?player.hp:100),
+  var arr=[{id:mp.myId,name:room.callsign,hp:Math.ceil(player?player.hp:150),
+    maxHp:player?player.maxHp:150,deaths:player?(player.deaths||0):0,
     score:player?player.score:0,kills:player?player.kills:0,
     down:!!(player&&player.down),host:mp.role==="host",you:true}];
   if(mp.role==="host")mpPeerList().forEach(function(x){
-    arr.push({id:x.id,name:x.name,hp:Math.ceil(x.player.hp),score:x.player.score,
+    arr.push({id:x.id,name:x.name,hp:Math.ceil(x.player.hp),
+      maxHp:isVersus()?100:150,deaths:x.player.deaths||0,score:x.player.score,
       kills:x.player.kills,down:x.player.down,host:false,you:false})});
   return arr}
 function num(v,d){v=+v;return isFinite(v)?v:(d||0)}
@@ -1807,9 +2133,9 @@ function renderRoster(players){
   if(!players){el.innerHTML="";return}
   el.innerHTML=players.map(function(pl){
     return '<div class="mate'+(pl.down?" down":"")+'" id="mate-'+escHtml(pl.id)+'">'+
-      '<span>'+(pl.host?"👑 ":"")+(pl.id===mp.myId?"⭐ ":"")+escHtml(pl.name)+(pl.down?" · DOWN":"")+'</span>'+
-      '<span class="hpbar"><i style="width:'+clamp(num(pl.hp),0,100)+'%"></i></span>'+
-      '<span>'+Math.round(num(pl.hp))+' HP · '+Math.round(num(pl.score))+'</span></div>'}).join("")}
+      '<span>'+(pl.host?"👑 ":"")+(pl.id===mp.myId?"⭐ ":"")+escHtml(pl.name)+(pl.down?(isVersus()?" · 💀":" · DOWN"):"")+'</span>'+
+      '<span class="hpbar"><i style="width:'+clamp(num(pl.hp)/Math.max(1,num(pl.maxHp,150))*100,0,100)+'%"></i></span>'+
+      '<span>'+Math.round(num(pl.hp))+' HP · '+(isVersus()?"⚔"+Math.round(num(pl.kills))+" kills":Math.round(num(pl.score)))+'</span></div>'}).join("")}
 function flashMate(pid){
   var el=document.getElementById("mate-"+pid);if(!el)return;
   el.classList.add("shooting");
@@ -1820,8 +2146,9 @@ function renderLobbyPlayers(players){
     return '<div class="lobby-row"><span class="k">'+(pl.host?"Host":"Friend")+(pl.id===mp.myId?" · You":"")+
       '</span><span class="v"><span class="dot"></span>'+escHtml(pl.name)+
       ' · '+Math.round(num(pl.hp))+' HP · '+Math.round(num(pl.score))+'</span></div>'}).join("");
-  $("lobMode").textContent=mp.role==="host"?"CO-OP · YOU HOST ("+players.length+" PLAYERS)":
-    mp.role==="guest"?"CO-OP · JOINED "+(mp.hostName||"FRIEND"):"SOLO PLAY"}
+  var modeLabel=mpMode==="versus"?"⚔ VERSUS · FIGHT FRIENDS":"🤝 CO-OP DRONES";
+  $("lobMode").textContent=mp.role==="host"?modeLabel+" · YOU HOST ("+players.length+" PLAYERS)":
+    mp.role==="guest"?modeLabel+" · JOINED "+(mp.hostName||"FRIEND"):"SOLO PLAY · DRONES"}
 function setMpStatus(msg,cls){var el=$("mpStatus");if(el){el.textContent=msg;el.className="mp-status "+(cls||"wait")}}
 function setJoinStatus(msg,cls){var el=$("joinStatus");if(el){el.textContent=msg;el.className="mp-status "+(cls||"wait")}}
 function copyText(text,okMsg){
@@ -1850,16 +2177,25 @@ function makeDcAdapter(conn){
   conn.on("close",function(){dc.readyState="closed";if(dc.onclose)dc.onclose()});
   conn.on("error",function(){if(dc.onerror)dc.onerror()});
   return dc}
+function setMpMode(m,announce){
+  if(m!=="versus"&&m!=="coop")return;
+  mpMode=m;
+  ["modeSeg","lobbyModeSeg"].forEach(function(id){var el=$(id);if(!el)return;
+    Array.prototype.forEach.call(el.children,function(c){
+      var sel=c.getAttribute("data-mode")===m;
+      c.classList.toggle("sel",sel);c.classList.toggle("pink",sel)})});
+  if(state==="lobby")renderLobbyPlayers(mpPlayersArray());
+  if(announce&&mp.role==="host")mpBroadcast({t:"mode",mode:m})}
 function refreshStartBtn(){
   var b=$("startBtn");if(!b)return;
   if(mp.counting){b.disabled=true;b.textContent="⏳ STARTING TOGETHER…"}
   else if(mp.role==="guest"){b.disabled=true;
-    b.textContent=mp.spectating?"👀 SPECTATING — YOU JOIN NEXT WAVE":"⏳ WAITING FOR HOST TO START…"}
+    b.textContent=mp.spectating?"👀 SPECTATING — YOU JOIN NEXT WAVE":"⏳ WAITING FOR HOST TO START "+(mpMode==="versus"?"VERSUS":"CO-OP")+"…"}
   else if(mp.role==="host"){var n=mpPeerList().length;
     if(n===0&&!mp.started){b.disabled=true;
       b.textContent=mp.roomError?"⚠ ROOM OFFLINE — USE BACKUP BELOW":mp.roomReady?"⏳ WAITING FOR FRIENDS TO JOIN…":"⏳ OPENING ROOM "+room.code+"…"}
     else{b.disabled=false;
-      b.textContent="⚔ START BATTLE WITH FRIENDS ("+(n+1)+" PLAYERS)"}}
+      b.textContent=(mpMode==="versus"?"⚔ START VERSUS — FIGHT FRIENDS (":"🤝 START CO-OP BATTLE (")+(n+1)+" PLAYERS)"}}
   else{b.disabled=false;b.textContent="⚔ START BATTLE"}}
 function runCountdown(sec,done){
   if(mp.counting)return;
@@ -1915,8 +2251,8 @@ function hostAcceptConn(conn){
   var meta=conn.metadata||{};
   var peer={id:"p"+Math.floor(rand(10000,99999)),
     name:String(meta.name||"FRIEND").toUpperCase().slice(0,12),
-    connected:false,pc:null,conn:conn,dc:makeDcAdapter(conn),shielding:false,
-    spectating:false,player:{hp:100,score:0,kills:0,down:false}};
+    connected:false,pc:null,conn:conn,dc:makeDcAdapter(conn),shielding:false,vyaw:0,vpitch:0,
+    spectating:false,player:{hp:150,score:0,kills:0,deaths:0,down:false}};
   mp.peers[peer.id]=peer;
   hostWirePeer(peer)}
 function guestJoinRoom(){
@@ -1957,7 +2293,7 @@ function guestJoinRoom(){
 function hostMakeInvite(){
   var peer={id:"p"+Math.floor(rand(10000,99999)),name:"FRIEND",connected:false,
     pc:mpNewPc(),dc:null,shielding:false,
-    player:{hp:100,score:0,kills:0,down:false}};
+    player:{hp:150,score:0,kills:0,deaths:0,down:false}};
   mp.peers[peer.id]=peer;mp.pendingPeer=peer;
   peer.dc=peer.pc.createDataChannel("game");
   hostWirePeer(peer);
@@ -1971,7 +2307,7 @@ function hostMakeInvite(){
     return peer.pc.setLocalDescription(offer)}).then(function(){
     return mpWaitIce(peer.pc)}).then(function(){
     var code=mpEncode({k:"offer",pid:peer.id,host:room.callsign,room:room.code,
-      diff:room.diff,sdp:peer.pc.localDescription.sdp});
+      diff:room.diff,mode:mpMode,sdp:peer.pc.localDescription.sdp});
     $("inviteCode").value=code;
     setMpStatus(mpPeerList().length?
       "✅ "+mpPeerList().length+" friend(s) connected. Press START BATTLE when ready.":
@@ -1982,14 +2318,23 @@ function hostWirePeer(peer){
   peer.dc.onopen=function(){
     peer.connected=true;
     var late=(state==="playing"||state==="paused");
-    if(late){peer.spectating=true;
-      peer.player={hp:50,score:0,kills:0,down:true}}
-    mpSend(peer,{t:"welcome",room:room.code,diff:room.diff,host:room.callsign,
+    if(late&&isVersus()){peer.spectating=false;
+      peer.player={hp:100,score:0,kills:0,deaths:0,down:false};
+      if(!versus.players[peer.id]&&!versus.over){
+        mpPlayerOrder.push(peer.id);
+        versus.players[peer.id]={id:peer.id,name:peer.name,hp:100,kills:0,deaths:0,
+          score:0,alive:true,respawnT:0,invulnT:1.6,yaw:0,pitch:0,lastHit:time,flash:0}}}
+    else if(late){peer.spectating=true;
+      peer.player={hp:90,score:0,kills:0,deaths:0,down:true}}
+    mpSend(peer,{t:"welcome",room:room.code,diff:room.diff,host:room.callsign,mode:mpMode,
       yourId:peer.id,players:mpPlayersArray(),playing:late,
       wave:player?player.wave:1});
-    if(late)mpSend(peer,{t:"start",diff:room.diff,late:true,wave:player?player.wave:1});
-    else if(mp.counting)mpSend(peer,{t:"countdown",diff:room.diff,startIn:3});
-    setMpStatus(late?
+    if(late)mpSend(peer,{t:"start",diff:room.diff,mode:mpMode,
+      late:late&&!isVersus(),wave:player?player.wave:1});
+    else if(mp.counting)mpSend(peer,{t:"countdown",diff:room.diff,mode:mpMode,startIn:3});
+    setMpStatus(late&&isVersus()?
+      "⚔ "+peer.name+" joined the versus battle — they're in!":
+      late?
       "👀 "+peer.name+" joined late — spectating this wave, enters next wave.":
       "✅ "+peer.name+" CONNECTED! "+mpPeerList().length+" friend(s) in your room. Press START BATTLE — everyone starts together.","ok");
     toast(late?"👀 "+peer.name+" joined late — joins next wave":
@@ -2000,6 +2345,12 @@ function hostWirePeer(peer){
   peer.dc.onclose=function(){
     if(peer.connected){peer.connected=false;
       toast("⚠ "+peer.name+" left / disconnected");
+      if(isVersus()&&versus.players[peer.id]){
+        delete versus.players[peer.id];
+        mpPlayerOrder=mpPlayerOrder.filter(function(id){return id!==peer.id});
+        if(state==="playing"&&mp.started&&!versus.over&&versusRecords().length<=1){
+          showBanner(peer.name+" LEFT","Versus over — you win by walkover");
+          endVersus(mp.myId)}}
       renderLobbyPlayers(mpPlayersArray());renderRoster(mpPlayersArray());
       broadcastPlayers();refreshStartBtn();
       if(state==="lobby"&&mpPeerList().length===0&&!mp.started)
@@ -2013,11 +2364,17 @@ function hostWirePeer(peer){
         setMpStatus("✅ "+peer.name+" CONNECTED! "+mpPeerList().length+" friend(s) in your room. Press START BATTLE — everyone starts together.","ok")}
     else if(msg.t==="shoot")hostHandleGuestShoot(peer,msg);
     else if(msg.t==="shield")peer.shielding=!!msg.on;
+    else if(msg.t==="vpos"){peer.vyaw=num(msg.yaw);peer.vpitch=num(msg.pitch)}
     else if(msg.t==="nova"){
-      orbs.forEach(function(o){o.dead=true});
-      enemies.slice().forEach(function(e){if(!e.dead){e.hp-=7;e.flash=.15;
-        if(e.hp<=0)killEnemy(e,true,peer.id)}});
-      showBanner(peer.name+" FIRED NOVA ✦","Room cleared by your friend");
+      if(isVersus()){
+        versusRecords().forEach(function(r){
+          if(r.id!==peer.id&&r.alive)damageVersus(r.id,30,peer.id)});
+        showBanner(peer.name+" FIRED NOVA ✦","Versus blast — everyone else took damage");
+      }else{
+        orbs.forEach(function(o){o.dead=true});
+        enemies.slice().forEach(function(e){if(!e.dead){e.hp-=7;e.flash=.15;
+          if(e.hp<=0)killEnemy(e,true,peer.id)}});
+        showBanner(peer.name+" FIRED NOVA ✦","Room cleared by your friend")}
       mpBroadcast({t:"shot",pid:peer.id,name:peer.name,weapon:"rocket"})}}}
 function hostConnectAnswer(){
   var code=$("answerCode").value;
@@ -2036,7 +2393,16 @@ function hostHandleGuestShoot(peer,msg){
   mpBroadcast({t:"shot",pid:peer.id,name:peer.name,weapon:msg.weapon});
   flashMate(peer.id);
   var w=WEAPONS.filter(function(x){return x.id===msg.weapon})[0]||WEAPONS[0];
-  if(msg.kind==="enemy"){
+  if(msg.kind==="player"){
+    if(!isVersus())return;
+    if(w.kind==="rocket"){
+      var av=buildAvatars().filter(function(a){return a.id===msg.targetId})[0];
+      if(av){project(av);
+        buildAvatars().forEach(function(a){if(!a.alive)return;project(a);
+          if(Math.hypot(a.sx-av.sx,a.sy-av.sy)<200)damageVersus(a.id,w.vdmg,peer.id)})}
+      else damageVersus(msg.targetId,w.vdmg,peer.id);
+    }else damageVersus(msg.targetId,w.vdmg,peer.id);
+  }else if(msg.kind==="enemy"){
     var e=enemies.filter(function(x){return x.id===msg.targetId&&!x.dead})[0];
     if(!e)return;
     var dmg=w.kind==="scatter"?2:w.dmg;
@@ -2055,7 +2421,12 @@ function hostHandleGuestShoot(peer,msg){
     if(pk){pk.dead=true;mpSend(peer,{t:"pickup",kind:pk.kind});mpSend(peer,{t:"hit",kill:false})}}}
 function mpBroadcastState(){
   if(mp.role!=="host"||!mpPeerList().length)return;
-  mpBroadcast({t:"state",wave:player?player.wave:1,
+  mpBroadcast({t:"state",mode:mpMode,wave:player?player.wave:1,
+    versus:isVersus()?{timeLeft:versus.timeLeft,
+      players:versusRecords().map(function(r){
+        return{id:r.id,name:r.name,hp:Math.ceil(r.hp),kills:r.kills,deaths:r.deaths,
+          score:r.score,alive:r.alive,respawnT:r.respawnT,invulnT:r.invulnT,
+          yaw:r.yaw,pitch:r.pitch}})}:null,
     quota:player?player.quota:0,spawned:player?player.spawned:0,
     players:mpPlayersArray(),
     enemies:enemies.filter(function(e){return !e.dead}).map(function(e){
@@ -2076,6 +2447,7 @@ function guestMakeReply(){
   mp.role="guest";mp.hostName=(data.host||"FRIEND").toUpperCase();
   mp.myId=data.pid||mp.myId;room.code=data.room||room.code;
   if(data.diff&&DIFFS[data.diff]){room.diff=data.diff;selDiff=data.diff}
+  if(data.mode)setMpMode(data.mode,false);
   room.callsign=($("callsign").value||"PILOT").trim().toUpperCase()||"PILOT";
   if(mp.guestPc)try{mp.guestPc.close()}catch(e){}
   mp.guestPc=mpNewPc();
@@ -2114,15 +2486,38 @@ function guestWire(){
       if(msg.host)mp.hostName=String(msg.host).toUpperCase();
       if(msg.diff&&DIFFS[msg.diff]){room.diff=msg.diff;selDiff=msg.diff;
         $("lobDiff").textContent=DIFFS[room.diff].label}
+      if(msg.mode)setMpMode(msg.mode,false);
       $("roomCode").textContent=room.code;
-      $("lobKicker").textContent="👥 Co-op room "+room.code+" — joined "+mp.hostName;
+      $("lobKicker").textContent=(mpMode==="versus"?"⚔ Versus room ":"🤝 Co-op room ")+room.code+" — joined "+mp.hostName;
       if(msg.players){renderLobbyPlayers(msg.players);renderRoster(msg.players)}
       refreshStartBtn()}
     else if(msg.t==="players"){
       if(msg.players){renderRoster(msg.players);
         if(state==="lobby")renderLobbyPlayers(msg.players)}}
+    else if(msg.t==="mode"){setMpMode(msg.mode,false);
+      toast(msg.mode==="versus"?"⚔ Host set VERSUS — you fight each other, no drones!":"🤝 Host set CO-OP — drones together");
+      refreshStartBtn()}
+    else if(msg.t==="vhit"){
+      if(msg.targetId===mp.myId){flashEl("damageFlash");sfx.hurt();
+        shake=Math.max(shake,reducedMotion?2:10);
+        player.hp=clamp(num(msg.hp),0,100);
+        if(msg.kill){player.down=true;firing=false;
+          showBanner("💀 DOWNED BY "+(msg.attackerName||"FRIEND"),"Respawn in 3 seconds…")}}
+      if(msg.attackerId===mp.myId){hitmarkT=.24;hitmarkKill=!!msg.kill;
+        player.nova=clamp(player.nova+(msg.kill?34:6),0,100);
+        if(msg.kill)sfx.bigBoom();else sfx.hit()}
+      updateHUD()}
+    else if(msg.t==="vrespawn"){player.down=false;player.hp=100;
+      showBanner("YOU ARE BACK","Spawn shield on — go get them!");sfx.power();updateHUD()}
+    else if(msg.t==="vend"){
+      if(msg.players){var me2=msg.players.filter(function(x){return x.id===mp.myId})[0];
+        if(me2&&player){player.kills=num(me2.kills);player.deaths=num(me2.deaths);
+          player.score=num(me2.score)}}
+      if(state==="playing"||state==="paused")
+        versusGameOver(String(msg.winnerName||"FRIEND").slice(0,12),msg.winnerId)}
     else if(msg.t==="countdown"){
       if(msg.diff&&DIFFS[msg.diff])room.diff=msg.diff;
+      if(msg.mode)setMpMode(msg.mode,false);
       runCountdown(msg.startIn||3,function(){guestStartBattle(msg)})}
     else if(msg.t==="state")guestApplyState(msg);
     else if(msg.t==="banner"){mp.suppress=true;showBanner(msg.main,msg.sub);mp.suppress=false}
@@ -2136,7 +2531,7 @@ function guestWire(){
     else if(msg.t==="down"){player.down=true;firing=false;flashEl("damageFlash");
       showBanner("YOU ARE DOWN","Your friends can revive you by clearing the wave")}
     else if(msg.t==="revived"){var wasSpectating=mp.spectating;
-      mp.spectating=false;player.down=false;player.hp=50;
+      mp.spectating=false;player.down=false;player.hp=90;
       showBanner(wasSpectating?"YOU ARE IN!":"YOU ARE BACK UP",
         wasSpectating?"New wave — battle with your friends!":"Revived by your team");
       refreshStartBtn();updateHUD()}
@@ -2151,35 +2546,57 @@ function enterGuestLobby(){
   $("arsenalList").innerHTML=WEAPONS.map(function(w){
     return '<span style="border-color:'+w.color+'">'+w.icon+" "+w.name+" · "+w.mag+"/"+w.reserve+"</span>"}).join("");
   $("mpPanel").hidden=true;
-  $("lobKicker").textContent="👥 Co-op room "+(room.code||"")+" — joined "+mp.hostName;
+  $("lobKicker").textContent="👥 Friends room "+(room.code||"")+" — joined "+mp.hostName;
   refreshStartBtn();
   state="lobby";show("lobby");document.body.classList.remove("playing");
   renderLobbyPlayers([{id:mp.myId,name:room.callsign,hp:100,score:0,host:false,you:true}]);
   if(room.arena==="ar"){mode="ar";startCamera()}
   else{mode="void";stopCamera();
-    setCamStatus("🌌 <b>Void arena</b> — no camera. Same shared drones as your friends.","live");
+    setCamStatus("🌌 <b>Void arena</b> — no camera. Versus/co-op works the same.","live");
     $("retryCamBtn").hidden=true;$("switchVoidBtn").hidden=true}
   toast("👥 In the lobby! Battle starts together when the host presses START")}
 function guestStartBattle(msg){
   msg=msg||{};
   if(msg.diff&&DIFFS[msg.diff])room.diff=msg.diff;
-  mp.spectating=!!msg.late;mp.started=true;
+  if(msg.mode)setMpMode(msg.mode,false);
+  mp.spectating=!!msg.late&&!isVersus();mp.started=true;
   audio();goLandscape();enableGyro();needCal=true;resetRun();
-  if(mp.spectating){player.down=true;player.hp=50}
+  if(isVersus()){player.maxHp=100;player.hp=100;enemies=[];orbs=[];pickups=[];
+    mpVersusPlayers=[];mpVersusTimeLeft=VERSUS_TIME}
+  if(mp.spectating){player.down=true;player.hp=90}
   state="playing";show(null);document.body.classList.add("playing");
   if(mode==="ar"&&!camStream)startCamera();
   refreshStartBtn();updateHUD();
   if(mp.spectating){
     showBanner("👀 SPECTATING WAVE "+(msg.wave||1),"Battle already running — you join next wave");
     toast("👀 Spectating — you enter the battle next wave")}
+  else if(isVersus()){
+    showBanner("⚔ VERSUS — FIGHT "+mp.hostName+"!","No drones. Shoot your friend, first to "+VERSUS_WIN_KILLS+" kills wins");
+    toast("⚔ Versus started! Your friend is in front of you — gun locks on, hold FIRE")}
   else{
-    showBanner("CO-OP BATTLE","Same drones for everyone — cover your friends!");
+    showBanner("🤝 CO-OP BATTLE","Same drones for everyone — cover your friends!");
     toast("👥 Battle started together with "+mp.hostName+"! Crosshair RED = locked")}}
 function guestApplyState(msg){
   if(!player)return;
+  if(msg.mode)setMpMode(msg.mode,false);
+  if(msg.versus){
+    mpVersusTimeLeft=num(msg.versus.timeLeft,VERSUS_TIME);
+    var oldHp={};mpVersusPlayers.forEach(function(r){oldHp[r.id]=r.hp});
+    mpVersusPlayers=(msg.versus.players||[]).map(function(r){
+      return{id:String(r.id),name:String(r.name||"FRIEND").toUpperCase().slice(0,12),
+        hp:clamp(num(r.hp),0,100),kills:num(r.kills),deaths:num(r.deaths),
+        score:num(r.score),alive:!!r.alive,respawnT:num(r.respawnT),
+        invulnT:num(r.invulnT),yaw:num(r.yaw),pitch:num(r.pitch),
+        flash:oldHp[r.id]!==undefined&&num(r.hp)<oldHp[r.id]?.22:0}});
+    mpPlayerOrder=mpVersusPlayers.map(function(r){return r.id});
+    var vm=mpVersusPlayers.filter(function(r){return r.id===mp.myId})[0];
+    if(vm){player.maxHp=100;player.hp=vm.hp;player.kills=vm.kills;
+      player.deaths=vm.deaths;player.score=vm.score;
+      if(!vm.alive&&!player.down){player.down=true;firing=false}
+      if(vm.alive&&player.down&&state==="playing")player.down=false}}
   player.wave=num(msg.wave,1);player.quota=num(msg.quota);player.spawned=num(msg.spawned);
   var me=(msg.players||[]).filter(function(x){return x.id===mp.myId})[0];
-  if(me){player.hp=clamp(num(me.hp,100),0,100);player.score=num(me.score);player.kills=num(me.kills);
+  if(me&&!msg.versus){player.hp=clamp(num(me.hp,150),0,player.maxHp||150);player.score=num(me.score);player.kills=num(me.kills);player.deaths=num(me.deaths);
     if(me.down&&!player.down){player.down=true;firing=false}
     if(!me.down&&player.down&&state==="playing"){player.down=false}}
   var old={};enemies.forEach(function(e){old[e.id]=e});
@@ -2210,9 +2627,10 @@ function guestShoot(){
     return}
   player.cool=w.rate;player.mag[w.id]--;player.shots++;
   sfx[w.id]();muzzleT=.06;recoil=w.kind==="scatter"||w.kind==="rocket"?16:6;
-  var m=gunMuzzle(),target=getAimTarget();lockTarget=target;
+  var target=getAimTarget();lockTarget=target;snapGunAim(target);
+  var m=gunMuzzle();
   var ix=target?target.obj.sx:W/2,iy=target?target.obj.sy:H/2;
-  bolts.push({x1:m.x,y1:m.y,x2:ix,y2:iy,t:0,color:"#ffd76a",width:2.5,tracer:true});
+  bolts.push({x1:m.x,y1:m.y,x2:ix,y2:iy,t:0,color:"#ffd76a",width:3,tracer:true});
   shells.push({x:m.x+gunScale()*300,y:m.y+gunScale()*36,vx:rand(90,190),vy:rand(-190,-90),rot:rand(0,6),t:0});
   if(target)player.hits++;
   mpGuestSend({t:"shoot",weapon:w.id,kind:target?target.kind:"none",
@@ -2235,6 +2653,8 @@ function mpDisconnectAll(){
   mp.hostPeer=null;mp.guestPeer=null;mp.guestConn=null;
   mp.guestPc=null;mp.guestDc=null;mp.role="solo";mp.hostName="";
   mp.roomReady=false;mp.roomError=false;mp.started=false;mp.spectating=false;
+  versus={timeLeft:VERSUS_TIME,players:{},over:false};
+  mpVersusPlayers=[];mpPlayerOrder=[];mpVersusTimeLeft=VERSUS_TIME;
   document.body.classList.remove("mp-on");
   $("roster").innerHTML="";$("mpPanel").hidden=true;
   var jb=$("joinRoomBtn");if(jb)jb.disabled=false;
@@ -2258,8 +2678,9 @@ function createRoom(role){
     return '<span style="border-color:'+w.color+'">'+w.icon+" "+w.name+" · "+w.mag+"/"+w.reserve+"</span>"}).join("");
   state="lobby";show("lobby");document.body.classList.remove("playing");
   $("mpPanel").hidden=mp.role!=="host";
+  setMpMode(mpMode,false);
   $("lobKicker").textContent=mp.role==="host"?
-    "👥 Friends room — share this code, battle starts together":"Solo room created";
+    (mpMode==="versus"?"⚔ Versus room — share this code, fight your friends":"🤝 Co-op room — share this code, drones together"):"Solo room created";
   renderLobbyPlayers(mpPlayersArray());refreshStartBtn();
   if(room.arena==="ar"){mode="ar";startCamera()}
   else{mode="void";stopCamera();
@@ -2278,9 +2699,11 @@ function startBattle(){
   if(mp.role==="host"){
     mp.started=true;
     mpPeerList().forEach(function(x){
-      x.spectating=false;x.player={hp:100,score:0,kills:0,down:false}});
-    mpBroadcast({t:"countdown",diff:room.diff,startIn:3});
-    toast("👥 Starting together — "+(mpPeerList().length+1)+" players!");
+      x.spectating=false;
+      x.player={hp:mpMode==="versus"?100:150,score:0,kills:0,deaths:0,down:false}});
+    mpBroadcast({t:"countdown",diff:room.diff,mode:mpMode,startIn:3});
+    toast(mpMode==="versus"?"⚔ Versus starting — "+(mpPeerList().length+1)+" fighters, no drones!":
+      "👥 Starting together — "+(mpPeerList().length+1)+" players!");
     runCountdown(3,beginBattleLocal);
     return}
   beginBattleLocal()}
@@ -2289,10 +2712,15 @@ function beginBattleLocal(){
   if(mp.role==="host")renderRoster(mpPlayersArray());
   state="playing";show(null);document.body.classList.add("playing");
   if(mode==="ar"&&!camStream)startCamera();
+  if(isVersus()){
+    startVersusHost();mpBroadcastState();updateHUD();
+    showBanner("⚔ VERSUS — FIGHT YOUR FRIENDS!","No drones. First to "+VERSUS_WIN_KILLS+" kills wins · respawn 3s");
+    toast("⚔ Versus! Friends are in front of you — gun locks on, hold FIRE. Turn to strafe/dodge");
+    return}
   startWave(1);
   toast(mp.role==="host"&&mpPeerList().length?
-    "👥 Battle started together — "+(mpPeerList().length+1)+" players, same drones!":
-    mode==="ar"?"Drones in your room! Crosshair RED = locked — hold AIM + FIRE":"Crosshair RED = locked on a drone · hold AIM + FIRE · drag to look");
+    "🤝 Co-op battle started together — "+(mpPeerList().length+1)+" players, same drones!":
+    mode==="ar"?"Drones in your room! Gun points at the locked drone — hold AIM + FIRE":"Gun points at the locked drone · hold AIM + FIRE · drag to look");
 }
 function pauseGame(){if(state!=="playing")return;state="paused";firing=false;aiming=false;
   $("fireBtn").classList.remove("held");$("aimBtn").classList.remove("held");show("pauseMenu")}
@@ -2302,8 +2730,10 @@ function gameOver(){state="over";firing=false;aiming=false;
   $("fireBtn").classList.remove("held");$("aimBtn").classList.remove("held");
   sfx.bigBoom();shake=18;
   var isBest=player.score>best;if(isBest)best=player.score;
+  $("overKicker").textContent="Hull breached";$("overTitle").textContent="GAME OVER";
   $("stScore").textContent=player.score.toLocaleString();
-  $("stWave").textContent=player.wave;$("stKills").textContent=player.kills;
+  $("stWave").textContent=player.wave;$("stWaveK").textContent="Wave reached";
+  $("stKills").textContent=player.kills;$("stKillsK").textContent="Drones down";
   $("stAcc").textContent=(player.shots?Math.round(player.hits/player.shots*100):0)+"%";
   $("newBest").hidden=!isBest;
   $("bestLine").hidden=best<=0;$("bestScore").textContent=best.toLocaleString();
@@ -2376,10 +2806,17 @@ function segWire(id,attr,set){$(id).addEventListener("click",function(e){
 segWire("diffSeg","data-diff",function(v){selDiff=v});
 segWire("arenaSeg","data-arena",function(v){selArena=v;
   $("createBtn").querySelector("small").textContent=v==="ar"
-    ?"Get a short room code like LW-4821 — friends join with it, battle starts together"
-    :"Room code for friends, battle in the dark Void arena — starts together"});
+    ?"Versus: you fight AGAINST your friends — no drones. Short room code like LW-4821"
+    :"Versus against friends in the dark Void arena — short room code, no drones"});
+segWire("modeSeg","data-mode",function(v){setMpMode(v,false);
+  toast(v==="versus"?"⚔ VERSUS: fight against your friends, no drones":"🤝 CO-OP: fight drones together with friends")});
+segWire("lobbyModeSeg","data-mode",function(v){
+  if(mp.role!=="host")return;
+  setMpMode(v,true);refreshStartBtn();
+  $("lobKicker").textContent=v==="versus"?"⚔ Versus room — share this code, fight your friends":"🤝 Co-op room — share this code, drones together";
+  toast(v==="versus"?"⚔ VERSUS set — friends fight each other, no drones":"🤝 CO-OP set — drones together")});
 $("createBtn").addEventListener("click",function(){createRoom("host");
-  toast("👥 Room "+room.code+" — share this code, battle starts when friends join")});
+  toast("👥 Room "+room.code+" — share this code, "+(mpMode==="versus"?"versus":"co-op")+" starts when friends join")});
 $("soloBtn").addEventListener("click",function(){createRoom("solo")});
 $("joinBtn").addEventListener("click",function(){audio();goLandscape();
   room.callsign=($("callsign").value||"PILOT").trim().toUpperCase()||"PILOT";
@@ -2391,7 +2828,7 @@ $("joinRoomCode").addEventListener("keydown",function(e){
 $("copyRoomCodeBtn").addEventListener("click",function(){
   copyText(room.code,"📋 Room code "+room.code+" copied — send it to your friends")});
 $("shareRoomCodeBtn").addEventListener("click",function(){
-  var text="Join my Light Wars AR room! Open the game link, tap JOIN ROOM and enter code: "+room.code;
+  var text="Join my Light Wars AR "+(mpMode==="versus"?"VERSUS battle — fight against me, no drones!":"co-op room!")+" Open the game link, tap JOIN ROOM and enter code: "+room.code;
   if(navigator.share)navigator.share({title:"Light Wars AR room "+room.code,text:text})
     .catch(function(){});
   else copyText(text,"📋 Join message copied — paste it to your friends")});
@@ -2445,7 +2882,7 @@ $("againBtn").addEventListener("click",function(){
 $("overQuitBtn").addEventListener("click",leaveToMenu);
 
 /* menu backdrop: rifle + ambient drones in the void room */
-player={hp:100,maxHp:100,energy:100,nova:0,score:0,wave:1,kills:0,shots:0,hits:0,combo:0,comboT:0,
+player={hp:150,maxHp:150,energy:100,nova:0,score:0,wave:1,kills:0,deaths:0,shots:0,hits:0,combo:0,comboT:0,
   cool:0,quota:0,spawned:0,mag:{},reserve:{}};
 WEAPONS.forEach(function(w){player.mag[w.id]=w.mag;player.reserve[w.id]=w.reserve});
 buildWeaponBar();
